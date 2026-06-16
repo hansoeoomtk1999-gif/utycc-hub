@@ -1,0 +1,93 @@
+AI
+Create a web page for the social media site which includes enter email and password.
+
+I'll create a modern login page for a social media site with email and password inputs. Let me start by checking the current project setup.
+
+I've created a modern social media login page with email and password inputs. The page features a clean, professional design with a gradient background, centered login card, and includes:
+
+Email input field with an envelope icon
+Password input field with a lock icon and show/hide toggle
+Remember me checkbox and forgot password link
+Primary sign-in button
+Social login options (Google and Facebook)
+Sign-up link for new users
+The form is fully functional with state management, and it's responsive across different screen sizes. The design uses the existing UI component library for consistency and follows modern design patterns common in social media platforms.
+
+I wanna change the heading into welcom to CHERRRY LAND ,the logo mightbe the school withbackground cherry trees, flowering
+
+Let me read the current files before making changes.
+
+The heading now reads "Welcome to CHERRY LAND" and the logo shows a school building with a red gable roof, arched windows, and flowering cherry blossom trees on both sides with pink petal clouds and scattered falling petals. The page background has also been shifted to a soft pink/rose gradient to match the cherry blossom theme.
+
+change the real color for the logo Google and Facebook
+
+Done. The Google icon now shows its four official brand colors (blue, green, yellow, red) and the Facebook icon uses its signature #1877F2 blue with a white f path.
+
+Prompt: Create a professional and modern web landing page with a login system for a University Technology Community called UTYCC. Use a clean dark mode design with subtle tech accents (neon blue or deep purple highlights). The hero section should feature an elegant typography title "UTYCC Tech & Career Hub", a description, and an absolute secure login form. Include a navigation bar with links to Home, Knowledge Sharing, Career Board, and About. Make the UI layout look high-end like GitHub or Vercel, not childish. Design a community forum and knowledge sharing dashboard for UTYCC university students. It should have a clean, grid-based layout with a left sidebar for categories (AI/ML, Web Dev, Cyber Security, Embedded Systems). The main content area should show trending tech posts, author badges (Senior/Junior), tags, like/comment counts, and a "Create Post" button. Keep it highly professional, clean whitespace, and modern cards UI. ۳။ အလုပ်အကိုင်နဲ့ အင်တာဗျူးအတွေ့အကြုံပြောမယ့် Career Board Page Prompt: Design a sleek Job Board and Career dashboard web page for university seniors and alumni to share opportunities with juniors. Include filters for Job Type (Internship, Full-time, Remote), Company logos, and a list of available tech jobs. Add a dedicated section for "Interview Experience Sharing" with clean typography and card layouts. Use a premium dark tech theme.
+
+Now I have everything I need. Let me build the full three-page platform — updating fonts, theme tokens, and the complete App.tsx.
+
+Now writing the full three-page application:
+
+Here's what was built across three fully navigable pages:
+
+Landing Page (Home)
+
+Fixed dark navbar with version badge, Sign In + Join Now buttons, mobile hamburger menu
+Full-screen hero with animated ambient blobs, subtle dot-grid, and a gradient headline — "UTYCC Tech & Career Hub"
+Secure login card with email/password fields, remember me, forgot password, Google + SSO options
+4-stat row (Members, Posts, Jobs, Placement Rate) and a 4-column feature card grid (AI/ML, Web Dev, Cyber Security, Embedded Systems)
+Knowledge Sharing Forum (forum)
+
+Sticky topbar with tab filters (Trending / Latest / Top Rated / Unanswered) and search
+Left sidebar with category counts + personal stats panel
+Post cards with Senior/Junior author badges, category color chips, #tag pills, like/comment/view counters, bookmark and share actions
+Right sidebar with trending post index and top member leaderboard
+Career Board (career)
+
+Toggle between Job Listings and Interview Experiences
+Job filter pills (All / Internship / Full-time / Remote) + search input
+Gradient company logo tiles, salary, applicants count, featured star banner
+Interview Experience cards with difficulty rating, round count, Accepted badge, topic tags, and upvote counts
+
+
+globals.css
+default_shadcn_theme.css
+new-file.tsx
+pnpm-workspace.yaml
+import { useState } from "react";
+import {
+  Home, BookOpen, Briefcase, Info, Menu, X, ArrowRight,
+  Heart, MessageCircle, Eye, Bookmark, TrendingUp, Plus,
+  Search, Filter, ChevronDown, Star, MapPin, Clock,
+  ExternalLink, Code2, Shield, Cpu, Brain, Globe2,
+  Building2, GraduationCap, Users, Zap, Lock, Mail,
+  CheckCircle, Award, ThumbsUp, Share2, MoreHorizontal
+} from "lucide-react";
+
+type Page = "landing" | "forum" | "career";
+
+// ─── shared nav ─────────────────────────────────────────────────────────────
+function Navbar({ page, setPage }: { page: Page; setPage: (p: Page) => void }) {
+  const [mobileOpen, setMobileOpen] = useState(false);
+
+  const links = [
+    { label: "Home", page: "landing" as Page, icon: <Home size={14} /> },
+    { label: "Knowledge Sharing", page: "forum" as Page, icon: <BookOpen size={14} /> },
+    { label: "Career Board", page: "career" as Page, icon: <Briefcase size={14} /> },
+    { label: "About", page: "landing" as Page, icon: <Info size={14} /> },
+  ];
+
+  return (
+    <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-xl">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-14">
+          {/* Logo */}
+          <button
+            onClick={() => setPage("landing")}
+            className="flex items-center gap-2.5 group"
+          >
+            <div className="w-7 h-7 rounded-md bg-primary flex items-center justify-center">
+              <Zap size={14} className="text-white" />
+            </div>
+            <span className="text-sm font-bold tracking-tight text-foreground">
